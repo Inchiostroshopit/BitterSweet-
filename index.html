@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BitterSweet — Tata Mumladze</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600;1,700&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #F2EDE3;
+    --text: #1C1208;
+    --accent: #C4622D;
+    --teal: #5B8FA8;
+    --dark-bg: #2B1408;
+    --dark-text: #EAE0D0;
+    --caption: #8A7A65;
+    --border: rgba(28,18,8,0.13);
+    --rule: #C4622D;
+  }
+
+  html, body {
+    height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 17px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── TOP NAV ── */
+  #topnav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 22px;
+    height: 42px;
+  }
+  #topnav .nav-left {
+    font-family: 'EB Garamond', serif;
+    font-style: italic;
+    font-size: 13.5px;
+    letter-spacing: 0.01em;
+    color: var(--text);
+  }
+  #topnav .nav-right {
+    font-family: 'EB Garamond', serif;
+    font-size: 11.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text);
+  }
+  #topnav .nav-divider { color: var(--accent); margin: 0 4px; }
+
+  /* ── CHAPTERS ── */
+  .chapter {
+    display: none;
+    min-height: 100vh;
+    padding-top: 42px;
+    padding-bottom: 80px;
+    animation: fadeIn 0.55s ease;
+  }
+  .chapter.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ── BOTTOM NAV ── */
+  #botnav {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    z-index: 100;
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    height: 60px;
+  }
+  #botnav .nav-label {
+    font-family: 'EB Garamond', serif;
+    font-size: 11.5px;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--caption);
+    text-align: center;
+  }
+  .nav-btn {
+    font-family: 'EB Garamond', serif;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border: 1.5px solid var(--text);
+    border-radius: 50px;
+    padding: 8px 20px;
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+    white-space: nowrap;
+  }
+  .nav-btn:hover { background: var(--text); color: var(--bg); }
+  .nav-btn.disabled { opacity: 0.25; pointer-events: none; border-color: var(--caption); color: var(--caption); }
+
+  /* ── HERO IMAGE ── */
+  .hero {
+    width: 100%;
+    height: 68vh;
+    min-height: 320px;
+    object-fit: cover;
+    display: block;
+  }
+  .hero-full {
+    width: 100%;
+    height: 100vh;
+    min-height: 500px;
+    object-fit: cover;
+    display: block;
+    position: relative;
+  }
+  .hero-wrap {
+    position: relative;
+    width: 100%;
+  }
+  .hero-overlay {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    background: linear-gradient(to bottom, transparent 0%, rgba(28,10,4,0.55) 40%, rgba(28,10,4,0.88) 100%);
+    padding: 60px 28px 36px;
+  }
+  .hero-overlay .eyebrow {
+    font-family: 'EB Garamond', serif;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(235,225,210,0.85);
+    margin-bottom: 14px;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(44px, 10vw, 64px);
+    font-weight: 700;
+    line-height: 1.0;
+    color: #EEE5D5;
+    letter-spacing: -0.01em;
+    margin-bottom: 12px;
+  }
+  .hero-title span.orange { color: var(--accent); font-style: italic; }
+  .hero-subtitle {
+    font-family: 'EB Garamond', serif;
+    font-style: italic;
+    font-size: 16px;
+    color: rgba(235,225,210,0.9);
+    margin-bottom: 18px;
+    line-height: 1.5;
+  }
+  .hero-meta {
+    font-family: 'EB Garamond', serif;
+    font-size: 11.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(220,208,190,0.8);
+  }
+  .hero-meta span { margin: 0 6px; opacity: 0.6; }
+
+  /* ── CONTENT AREA ── */
+  .content {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 40px 24px 20px;
+  }
+  .content-wide {
+    max-width: 100%;
+    padding: 40px 24px 20px;
+  }
+
+  /* ── CHAPTER LABEL ── */
+  .chapter-label {
+    font-family: 'EB Garamond', serif;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+
+  /* ── HEADINGS ── */
+  h1.chapter-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: clamp(38px, 8vw, 54px);
+    line-height: 1.05;
+    color: var(--text);
+    letter-spacing: -0.01em;
+    margin-bottom: 0;
+  }
+  h1.chapter-title-italic {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    font-style: italic;
+    font-size: clamp(36px, 8vw, 52px);
+    line-height: 1.05;
+    color: var(--teal);
+    letter-spacing: -0.01em;
+    margin-bottom: 14px;
+  }
+  h2.chapter-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: clamp(30px, 6vw, 44px);
+    line-height: 1.1;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+
+  /* ── SUBTITLE ── */
+  .subtitle {
+    font-family: 'EB Garamond', serif;
+    font-style: italic;
+    font-size: 16.5px;
+    color: var(--text);
+    margin-bottom: 18px;
+    line-height: 1.5;
+  }
+
+  /* ── RULE ── */
+  .rule {
+    width: 48px;
+    height: 2px;
+    background: var(--accent);
+    margin: 16px 0 28px;
+  }
+  .rule-center {
+    width: 48px;
+    height: 2px;
+    background: var(--accent);
+    margin: 18px auto 28px;
+  }
+
+  /* ── BODY TEXT ── */
+  p.body-text {
+    font-family: 'EB Garamond', serif;
+    font-size: 17px;
+    line-height: 1.75;
+    color: var(--text);
+    margin-bottom: 18px;
+  }
+  p.body-text em { font-style: italic; }
+  p.body-text strong { font-weight: 600; }
+
+  /* ── DROP CAP ── */
+  .drop-cap::first-letter {
+    font-family: 'Playfair Display', serif;
+    font-size: 4.2em;
+    font-weight: 700;
+    color: var(--accent);
+    float: left;
+    line-height: 0.78;
+    margin-right: 6px;
+    margin-top: 6px;
+    padding-bottom: 2px;
+  }
+
+  /* ── TWO COLUMN ── */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    margin-bottom: 24px;
+    align-items: start;
+  }
+  .two-col.img-right { }
+  .two-col.img-left { }
+  .two-col .col-text { }
+  .two-col .col-img { }
+
+  /* ── PHOTO + CAPTION ── */
+  .photo-wrap { position: relative; }
+  .photo-wrap img {
+    width: 100%;
+    display: block;
+    object-fit: cover;
+  }
+  .photo-caption {
+    font-family: 'EB Garamond', serif;
+    font-size: 10.5px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--caption);
+    margin-top: 7px;
+    line-height: 1.45;
+  }
+
+  /* ── PULL QUOTE ── */
+  .pull-quote {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(19px, 4.5vw, 26px);
+    line-height: 1.45;
+    text-align: center;
+    color: var(--text);
+    padding: 36px 24px;
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  /* ── SIDE PULL QUOTE ── */
+  .side-pull-quote {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(17px, 3.5vw, 22px);
+    line-height: 1.5;
+    color: var(--accent);
+  }
+
+  /* ── DARK SECTION ── */
+  .dark-section {
+    background: var(--dark-bg);
+    padding: 52px 28px;
+    margin: 0;
+  }
+  .dark-section .eyebrow-dark {
+    font-family: 'EB Garamond', serif;
+    font-size: 10.5px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    text-align: center;
+    margin-bottom: 28px;
+  }
+  .dark-section .dark-quote {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(18px, 4.5vw, 24px);
+    line-height: 1.5;
+    color: var(--dark-text);
+    text-align: center;
+    max-width: 640px;
+    margin: 0 auto 24px;
+  }
+  .dark-section .attribution {
+    font-family: 'EB Garamond', serif;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(220,205,185,0.65);
+    text-align: center;
+    margin-top: 18px;
+  }
+
+  /* ── PRODUCT DIVIDER ── */
+  .product-divider {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 32px 24px;
+  }
+  .product-divider .divider-line {
+    flex: 1;
+    height: 1.5px;
+    background: var(--accent);
+    opacity: 0.7;
+  }
+  .product-divider .divider-text {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 22px;
+    color: var(--text);
+    white-space: nowrap;
+  }
+
+  /* ── PRICING ── */
+  .pricing-row {
+    display: flex;
+    gap: 40px;
+    margin: 20px 0 24px;
+  }
+  .pricing-item .pricing-label {
+    font-family: 'EB Garamond', serif;
+    font-size: 10.5px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--caption);
+    margin-bottom: 4px;
+  }
+  .pricing-item .pricing-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1;
+  }
+  .pricing-item .pricing-value.orange { color: var(--accent); }
+
+  /* ── CAPTION CONCEPT ── */
+  .concept-label {
+    font-family: 'EB Garamond', serif;
+    font-size: 10.5px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--caption);
+    margin-top: 8px;
+  }
+
+  /* ── FOOTER ── */
+  .page-footer {
+    background: var(--dark-bg);
+    padding: 24px 24px;
+    text-align: center;
+  }
+  .page-footer p {
+    font-family: 'EB Garamond', serif;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    color: rgba(220,205,185,0.55);
+    text-transform: uppercase;
+    line-height: 1.8;
+  }
+
+  /* ── FULL WIDTH IMAGE ── */
+  .fw-image-wrap { width: 100%; margin-bottom: 8px; }
+  .fw-image-wrap img { width: 100%; display: block; object-fit: cover; }
+  .fw-caption {
+    font-family: 'EB Garamond', serif;
+    font-size: 10.5px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--caption);
+    padding: 0 24px;
+    margin-bottom: 16px;
+  }
+
+  /* ── PRODUCT IMAGE CENTERED ── */
+  .product-img-wrap {
+    background: #EDE8DF;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 32px 16px 12px;
+    margin: 0 24px 4px;
+  }
+  .product-img-wrap img { max-width: 340px; width: 100%; }
+
+  /* ── ITALIC EM BODY ── */
+  .body-italic {
+    font-family: 'EB Garamond', serif;
+    font-style: italic;
+    font-size: 17px;
+    line-height: 1.75;
+    color: var(--text);
+    margin-bottom: 18px;
+  }
+
+  /* ── FINAL ATTRIBUTION ── */
+  .final-attr {
+    font-family: 'EB Garamond', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--caption);
+    line-height: 1.7;
+  }
+
+  /* ── HERO FULL CHAPTER (full-page hero with overlay text) ── */
+  .hero-chapter-wrap {
+    position: relative;
+    width: 100%;
+    height: calc(100vh - 42px);
+    min-height: 500px;
+    overflow: hidden;
+  }
+  .hero-chapter-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .hero-chapter-content {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    background: linear-gradient(to bottom, transparent 0%, rgba(28,10,4,0.5) 30%, rgba(28,10,4,0.85) 100%);
+    padding: 80px 28px 28px;
+  }
+  .hero-chapter-content .eyebrow {
+    font-family: 'EB Garamond', serif;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(220,205,185,0.8);
+    margin-bottom: 10px;
+  }
+  .hero-chapter-content h1 {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(36px, 9vw, 52px);
+    color: #EDE5D5;
+    font-weight: 400;
+    line-height: 1.1;
+    margin-bottom: 0;
+  }
+  .hero-chapter-content h1 span.accent { color: var(--accent); }
+
+  /* ── SPACER ── */
+  .spacer-sm { height: 20px; }
+  .spacer-md { height: 36px; }
+  .spacer-lg { height: 52px; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 560px) {
+    .two-col {
+      grid-template-columns: 1fr;
+    }
+    .two-col.img-left .col-img { order: -1; }
+    .pricing-row { gap: 24px; }
+    .pull-quote { font-size: 18px; padding: 24px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP NAV -->
+<nav id="topnav">
+  <div class="nav-left">BitterSweet — Tata Mumladze</div>
+  <div class="nav-right" id="nav-right-label">01 / 05 <span class="nav-divider">·</span> APERTURA</div>
+</nav>
+
+<!-- ════════════════════════════════
+     CHAPTER 0 — APERTURA (Cover)
+════════════════════════════════ -->
+<div class="chapter active" id="ch-0">
+  <div class="hero-wrap" style="height: calc(100vh - 42px); position:relative; overflow:hidden;">
+    <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?q=80&w=900&auto=format&fit=crop"
+         alt="Gruppo sul pontile al tramonto"
+         style="width:100%; height:100%; object-fit:cover; display:block; filter: brightness(0.78);">
+    <div style="position:absolute; inset:0; background: linear-gradient(to bottom, rgba(20,8,2,0.15) 0%, rgba(20,8,2,0.0) 30%, rgba(20,8,2,0.65) 75%, rgba(20,8,2,0.90) 100%);"></div>
+    <div style="position:absolute; bottom:0; left:0; right:0; padding: 70px 28px 36px;">
+      <div style="font-family:'EB Garamond',serif; font-size:11px; letter-spacing:0.22em; text-transform:uppercase; color:rgba(225,210,190,0.82); margin-bottom:16px;">
+        Un saggio in cinque capitoli
+      </div>
+      <div style="font-family:'Playfair Display',serif; font-size:clamp(48px,12vw,72px); font-weight:700; line-height:1.0; margin-bottom:14px; letter-spacing:-0.01em;">
+        <span style="color:#EDE5D5;">Bitter</span><span style="color:var(--accent); font-style:italic;">Sweet</span>
+      </div>
+      <div style="font-family:'EB Garamond',serif; font-style:italic; font-size:16px; color:rgba(225,210,190,0.88); margin-bottom:22px; line-height:1.55; max-width:480px;">
+        Come un Progetto Erasmus+ mi ha Insegnato che il Business è una Scelta Morale
+      </div>
+      <div style="font-family:'EB Garamond',serif; font-size:11.5px; letter-spacing:0.16em; text-transform:uppercase; color:rgba(210,195,175,0.72);">
+        Tata Mumladze <span style="margin:0 8px; opacity:0.5;">—</span> 4A RIM <span style="margin:0 8px; opacity:0.5;">—</span> Istituto "A. Zanon", Udine
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     CHAPTER 1 — Varberg, Svezia
+════════════════════════════════ -->
+<div class="chapter" id="ch-1">
+
+  <!-- Hero image: airplane wing -->
+  <div style="width:100%; height:62vh; min-height:280px; overflow:hidden;">
+    <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?q=80&w=900&auto=format&fit=crop"
+         alt="Vista dall'aereo su Varberg"
+         style="width:100%; height:100%; object-fit:cover; display:block;">
+  </div>
+
+  <!-- Content -->
+  <div class="content">
+    <div class="spacer-sm"></div>
+    <div class="chapter-label">Capitolo I</div>
+    <h1 class="chapter-title">Varberg,</h1>
+    <h1 class="chapter-title-italic">Svezia</h1>
+    <p class="subtitle">La scelta di non mostrare solo le cose che funzionano.</p>
+    <div class="rule"></div>
+
+    <!-- Two column: drop cap text + staircase photo -->
+    <div class="two-col img-right">
+      <div class="col-text">
+        <p class="body-text drop-cap">
+          Nell'ambito del progetto Erasmus+ <em>Start Up Your Life</em>, ho trascorso una settimana a Varberg, presso la Varbergs Enskilda Gymnasieskola. Quello che ha reso quell'esperienza diversa da uno scambio ordinario è stata una scelta precisa che gli studenti svedesi hanno fatto fin dal primo giorno.
+        </p>
+        <p class="body-text">
+          Hanno scelto di mostrarci anche ciò che non funziona. La crescita della criminalità legata a dinamiche migratorie mal gestite. Le tensioni di un welfare state che si trova a fare promesse difficili da mantenere. Le contraddizioni di una società che si percepisce progressista e deve fare i conti con le proprie fragilità. Lo hanno fatto con naturalezza, come se l'onestà sulle difficoltà fosse semplicemente parte di un discorso adulto.
+        </p>
+      </div>
+      <div class="col-img">
+        <div class="photo-wrap">
+          <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?q=80&w=600&auto=format&fit=crop"
+               alt="Dettaglio architettonico Varberg"
+               style="height: 240px; width:100%; object-fit:cover;">
+          <div class="photo-caption">Varberg, Marzo 2026 — Un dettaglio architettonico</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Pull quote -->
+  <div class="spacer-md"></div>
+  <div class="pull-quote">
+    "Quella scelta ha trasformato un incontro di cortesia in uno scambio autentico."
+  </div>
+  <div class="rule-center"></div>
+  <div class="spacer-md"></div>
+
+  <!-- Two column: archive photo + text -->
+  <div class="content">
+    <div class="two-col img-left">
+      <div class="col-img">
+        <div class="photo-wrap">
+          <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?q=80&w=600&auto=format&fit=crop"
+               alt="Sala archivio"
+               style="height: 220px; width:100%; object-fit:cover;">
+          <div class="photo-caption">Una sala-archivio — La memoria custodita</div>
+        </div>
+      </div>
+      <div class="col-text" style="display:flex; align-items:center;">
+        <p class="body-text">
+          Ho iniziato a chiedermi quando e perché, nella vita professionale, si faccia la scelta opposta. E a quali costi.
+        </p>
+      </div>
+    </div>
+    <div class="spacer-sm"></div>
+  </div>
+
+</div>
+
+<!-- ════════════════════════════════
+     CHAPTER 2 — Unite People
+════════════════════════════════ -->
+<div class="chapter" id="ch-2">
+  <div class="content">
+    <div class="spacer-sm"></div>
+
+    <!-- Two column: photo left + chapter heading right -->
+    <div class="two-col img-left" style="align-items:start;">
+      <div class="col-img">
+        <div class="photo-wrap">
+          <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=600&auto=format&fit=crop"
+               alt="Adnan Bainca presenta Unite People"
+               style="height:260px; width:100%; object-fit:cover;">
+          <div class="photo-caption">Adnan Bainca presenta Unite People — Varberg</div>
+        </div>
+      </div>
+      <div class="col-text">
+        <div class="chapter-label">Capitolo II</div>
+        <h2 class="chapter-title">Unite People</h2>
+        <p class="subtitle">Una domanda che non avevo previsto.</p>
+        <div class="rule"></div>
+        <p class="body-text">
+          Tra le visite in programma a Varberg, quella a Unite People è stata la più significativa, e la più scomoda.
+        </p>
+        <p class="body-text">
+          Fino a quel momento avevo un'idea abbastanza nitida di cosa fosse un'impresa: un'organizzazione orientata al profitto, in cui i valori etici entravano come vincoli esterni. Unite People non corrispondeva a questo schema. Era un'azienda che faceva utili, aveva dipendenti, operava nel mercato. Ed era costruita attorno a una scelta precisa su quale problema valesse la pena risolvere.
+        </p>
+        <p class="body-text">
+          Quando ho chiesto al fondatore Adnan Bainca se il modello fosse replicabile, non ha risposto con entusiasmo promozionale.
+        </p>
+      </div>
+    </div>
+
+    <div class="spacer-sm"></div>
+  </div>
+
+  <!-- Dark quote block -->
+  <div class="dark-section">
+    <div class="eyebrow-dark">La risposta di Bainca</div>
+    <div class="dark-quote">
+      "Non lo so. Dipende da quanto si è disposti a pagare in termini di complessità gestionale, di
